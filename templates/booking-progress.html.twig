@@ -1,0 +1,326 @@
+{% set step =
+  current_route == 'dpr_hotel_booking.hotel_listing' ? 'hotel' :
+  current_route == 'dpr_hotel_booking.list_rooms' ? 'room' :
+  current_route == 'dpr_hotel_booking.booking_summary' ? 'summary' :
+  current_route == 'dpr_hotel_booking.guest_checkout' ? 'summary' :
+  current_route == 'dpr_hotel_booking.booking_payment' ? 'payment' :
+  'dates'
+%}
+
+<div class="booking-progress">
+  <div class="progress-steps">
+    {# Dates #}
+    <div class="step completed">
+      <span class="icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.1678 8.33332C18.5484 10.2011 18.2772 12.1428 17.3994 13.8348C16.5216 15.5268 15.0902 16.8667 13.3441 17.6311C11.5979 18.3955 9.64252 18.5381 7.80391 18.0353C5.9653 17.5325 4.35465 16.4145 3.24056 14.8678C2.12646 13.3212 1.57626 11.4394 1.68171 9.53615C1.78717 7.63294 2.54189 5.8234 3.82004 4.4093C5.09818 2.9952 6.82248 2.06202 8.70538 1.76537C10.5883 1.46872 12.516 1.82654 14.167 2.77916" stroke="white" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.5 9.16659L10 11.6666L18.3333 3.33325" stroke="white" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</span>
+      <span class="label">{{ 'Dates'|t }}</span>
+    </div>
+
+    <div class="line {{ step in ['hotel','room','summary','payment'] ? 'active' : '' }}"></div>
+
+    {# Hotel #}
+    {% set hotel_completed = step in ['room','summary','payment'] %}
+    <div class="step {{ step == 'hotel' ? 'active' : hotel_completed ? 'completed' : '' }}">
+      <span class="icon">
+        {{ hotel_completed ? '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.1678 8.33332C18.5484 10.2011 18.2772 12.1428 17.3994 13.8348C16.5216 15.5268 15.0902 16.8667 13.3441 17.6311C11.5979 18.3955 9.64252 18.5381 7.80391 18.0353C5.9653 17.5325 4.35465 16.4145 3.24056 14.8678C2.12646 13.3212 1.57626 11.4394 1.68171 9.53615C1.78717 7.63294 2.54189 5.8234 3.82004 4.4093C5.09818 2.9952 6.82248 2.06202 8.70538 1.76537C10.5883 1.46872 12.516 1.82654 14.167 2.77916" stroke="white" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.5 9.16659L10 11.6666L18.3333 3.33325" stroke="white" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+' : '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M14.9997 1.66675H4.99967C4.0792 1.66675 3.33301 2.41294 3.33301 3.33341V16.6667C3.33301 17.5872 4.0792 18.3334 4.99967 18.3334H14.9997C15.9201 18.3334 16.6663 17.5872 16.6663 16.6667V3.33341C16.6663 2.41294 15.9201 1.66675 14.9997 1.66675Z" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.5 18.3333V15H12.5V18.3333" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.66699 5H6.67533" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.333 5H13.3413" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 5H10.0083" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 8.33325H10.0083" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 11.6667H10.0083" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.333 8.33325H13.3413" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.333 11.6667H13.3413" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.66699 8.33325H6.67533" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.66699 11.6667H6.67533" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+  ' }}
+      </span>
+      <span class="label">{{ 'Hotel'|t }}</span>
+    </div>
+
+    <div class="line {{ step in ['hotel','room','summary','payment'] ? 'active' : '' }}"></div>
+
+    {# Room #}
+    {% set room_completed = step in ['summary','payment'] %}
+    <div class="step {{ step == 'room' ? 'active' : room_completed ? 'completed' : '' }}">
+      <span class="icon">
+        {{ room_completed ? '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.1678 8.33332C18.5484 10.2011 18.2772 12.1428 17.3994 13.8348C16.5216 15.5268 15.0902 16.8667 13.3441 17.6311C11.5979 18.3955 9.64252 18.5381 7.80391 18.0353C5.9653 17.5325 4.35465 16.4145 3.24056 14.8678C2.12646 13.3212 1.57626 11.4394 1.68171 9.53615C1.78717 7.63294 2.54189 5.8234 3.82004 4.4093C5.09818 2.9952 6.82248 2.06202 8.70538 1.76537C10.5883 1.46872 12.516 1.82654 14.167 2.77916" stroke="white" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.5 9.16659L10 11.6666L18.3333 3.33325" stroke="white" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+' : '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M1.66699 16.6666V9.99992C1.66699 9.55789 1.84259 9.13397 2.15515 8.82141C2.46771 8.50885 2.89163 8.33325 3.33366 8.33325H16.667C17.109 8.33325 17.5329 8.50885 17.8455 8.82141C18.1581 9.13397 18.3337 9.55789 18.3337 9.99992V16.6666" stroke="#9CA3AF" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3.33301 8.33325V4.99992C3.33301 4.55789 3.5086 4.13397 3.82116 3.82141C4.13372 3.50885 4.55765 3.33325 4.99967 3.33325H14.9997C15.4417 3.33325 15.8656 3.50885 16.1782 3.82141C16.4907 4.13397 16.6663 4.55789 16.6663 4.99992V8.33325" stroke="#9CA3AF" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 3.33325V8.33325" stroke="#9CA3AF" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1.66699 15H18.3337" stroke="#9CA3AF" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+' }}
+      </span>
+      <span class="label">{{ 'Room'|t }}</span>
+    </div>
+
+    <div class="line {{ step in ['room','summary','payment'] ? 'active' : '' }}"></div>
+
+    {# Summary #}
+    {% set summary_completed = step == 'payment' %}
+    <div class="step {{ step == 'summary' ? 'active' : summary_completed ? 'completed' : '' }}">
+      <span class="icon">
+        {{ summary_completed ? '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.1678 8.33332C18.5484 10.2011 18.2772 12.1428 17.3994 13.8348C16.5216 15.5268 15.0902 16.8667 13.3441 17.6311C11.5979 18.3955 9.64252 18.5381 7.80391 18.0353C5.9653 17.5325 4.35465 16.4145 3.24056 14.8678C2.12646 13.3212 1.57626 11.4394 1.68171 9.53615C1.78717 7.63294 2.54189 5.8234 3.82004 4.4093C5.09818 2.9952 6.82248 2.06202 8.70538 1.76537C10.5883 1.46872 12.516 1.82654 14.167 2.77916" stroke="white" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.5 9.16659L10 11.6666L18.3333 3.33325" stroke="white" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+' : '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12.4997 1.66675H4.99967C4.55765 1.66675 4.13372 1.84234 3.82116 2.1549C3.5086 2.46746 3.33301 2.89139 3.33301 3.33341V16.6667C3.33301 17.1088 3.5086 17.5327 3.82116 17.8453C4.13372 18.1578 4.55765 18.3334 4.99967 18.3334H14.9997C15.4417 18.3334 15.8656 18.1578 16.1782 17.8453C16.4907 17.5327 16.6663 17.1088 16.6663 16.6667V5.83341L12.4997 1.66675Z" stroke="#9CA3AF" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.667 1.66675V5.00008C11.667 5.44211 11.8426 5.86603 12.1551 6.17859C12.4677 6.49115 12.8916 6.66675 13.3337 6.66675H16.667" stroke="#9CA3AF" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.33366 7.5H6.66699" stroke="#9CA3AF" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.3337 10.8333H6.66699" stroke="#9CA3AF" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.3337 14.1667H6.66699" stroke="#9CA3AF" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+' }}
+      </span>
+      <span class="label">{{ 'Summary'|t }}</span>
+    </div>
+
+    <div class="line {{ step in ['summary','payment'] ? 'active' : '' }}"></div>
+
+    {# Payment #}
+    <div class="step {{ step == 'payment' ? 'active' : '' }}">
+      <span class="icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M16.667 4.16675H3.33366C2.41318 4.16675 1.66699 4.91294 1.66699 5.83341V14.1667C1.66699 15.0872 2.41318 15.8334 3.33366 15.8334H16.667C17.5875 15.8334 18.3337 15.0872 18.3337 14.1667V5.83341C18.3337 4.91294 17.5875 4.16675 16.667 4.16675Z" stroke="#9CA3AF" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1.66699 8.33325H18.3337" stroke="#9CA3AF" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</span>
+      <span class="label">{{ 'Payment'|t }}</span>
+    </div>
+
+  </div>
+
+    {% if back_url %}
+      <a href="{{ back_url }}" class="booking-back-btn" aria-label="Back">
+       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M9.99984 15.8334L4.1665 10.0001L9.99984 4.16675" stroke="#333333" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.8332 10H4.1665" stroke="#333333" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+      </a>
+    {% endif %}
+
+<div class="booking-summary-detail-and-proceed">
+   <div class="booking-details-pill" role="button" tabindex="0">
+    <div class="icon-text">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6.66699 1.66675V5.00008" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M13.333 1.66675V5.00008" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M15.8333 3.33325H4.16667C3.24619 3.33325 2.5 4.07944 2.5 4.99992V16.6666C2.5 17.5871 3.24619 18.3333 4.16667 18.3333H15.8333C16.7538 18.3333 17.5 17.5871 17.5 16.6666V4.99992C17.5 4.07944 16.7538 3.33325 15.8333 3.33325Z" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M2.5 8.33325H17.5" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>{{ nights }}</span> {{ 'Night'|t }}
+    </div>
+    <div class="icon-text">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15.8337 17.5V15.8333C15.8337 14.9493 15.4825 14.1014 14.8573 13.4763C14.2322 12.8512 13.3844 12.5 12.5003 12.5H7.50033C6.61627 12.5 5.76842 12.8512 5.1433 13.4763C4.51818 14.1014 4.16699 14.9493 4.16699 15.8333V17.5" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M10.0003 9.16667C11.8413 9.16667 13.3337 7.67428 13.3337 5.83333C13.3337 3.99238 11.8413 2.5 10.0003 2.5C8.15938 2.5 6.66699 3.99238 6.66699 5.83333C6.66699 7.67428 8.15938 9.16667 10.0003 9.16667Z" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>{{ guests }}</span> {{ 'Guests'|t }}
+    </div>
+    <div class="icon-text">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M1.66699 16.6666V9.99992C1.66699 9.55789 1.84259 9.13397 2.15515 8.82141C2.46771 8.50885 2.89163 8.33325 3.33366 8.33325H16.667C17.109 8.33325 17.5329 8.50885 17.8455 8.82141C18.1581 9.13397 18.3337 9.55789 18.3337 9.99992V16.6666" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M3.33301 8.33325V4.99992C3.33301 4.55789 3.5086 4.13397 3.82116 3.82141C4.13372 3.50885 4.55765 3.33325 4.99967 3.33325H14.9997C15.4417 3.33325 15.8656 3.50885 16.1782 3.82141C16.4907 4.13397 16.6663 4.55789 16.6663 4.99992V8.33325" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M10 3.33325V8.33325" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1.66699 15H18.3337" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>{{ rooms }}</span> {{ 'Rooms'|t }}
+    </div>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M11.9919 9.99349L7.99447 5.99609L3.99707 9.99349" stroke="#CC0070" stroke-width="1.3325" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+   
+
+  <div class="booking-summary-bar">
+    <p class="total-text">{{'Total Amount'|t}}</p>
+    <p class="total-sub-text">{{'inc. VAT:'|t}}</p>
+    <div class="total-amount">        
+      <i class="icon-dirham-symbol" id="booking-total-amount"></i><p> {{ grand_total }}</p>
+    </div>
+  </div>
+
+    {% if step in ['room'] %}
+    <button id="proceed-btn-rooms" class="btn-proceed">
+      <p>{{'Proceed'|t}}</p>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1706_31687)">
+<path d="M9.99361 1.33252H3.99751C3.64411 1.33252 3.3052 1.4729 3.05531 1.72279C2.80542 1.97268 2.66504 2.31159 2.66504 2.66499V13.3247C2.66504 13.6781 2.80542 14.017 3.05531 14.2669C3.3052 14.5168 3.64411 14.6572 3.99751 14.6572H11.9923C12.3457 14.6572 12.6846 14.5168 12.9345 14.2669C13.1844 14.017 13.3248 13.6781 13.3248 13.3247V4.66369L9.99361 1.33252Z" stroke="white" stroke-width="1.3325" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.32715 1.33252V3.99745C9.32715 4.35085 9.46753 4.68976 9.71742 4.93965C9.96731 5.18954 10.3062 5.32992 10.6596 5.32992H13.3245" stroke="white" stroke-width="1.3325" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.66254 5.99609H5.33008" stroke="white" stroke-width="1.3325" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.6599 8.66113H5.33008" stroke="white" stroke-width="1.3325" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.6599 11.3262H5.33008" stroke="white" stroke-width="1.3325" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_1706_31687">
+<rect width="15.99" height="15.99" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+    </button>
+    {% elseif step in ['summary'] and current_route != 'dpr_hotel_booking.guest_checkout' %}
+    <button id="proceed-btn-summary" class="btn-proceed">
+     <p>{{'Proceed'|t}}</p>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1706_31687)">
+<path d="M9.99361 1.33252H3.99751C3.64411 1.33252 3.3052 1.4729 3.05531 1.72279C2.80542 1.97268 2.66504 2.31159 2.66504 2.66499V13.3247C2.66504 13.6781 2.80542 14.017 3.05531 14.2669C3.3052 14.5168 3.64411 14.6572 3.99751 14.6572H11.9923C12.3457 14.6572 12.6846 14.5168 12.9345 14.2669C13.1844 14.017 13.3248 13.6781 13.3248 13.3247V4.66369L9.99361 1.33252Z" stroke="white" stroke-width="1.3325" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.32715 1.33252V3.99745C9.32715 4.35085 9.46753 4.68976 9.71742 4.93965C9.96731 5.18954 10.3062 5.32992 10.6596 5.32992H13.3245" stroke="white" stroke-width="1.3325" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.66254 5.99609H5.33008" stroke="white" stroke-width="1.3325" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.6599 8.66113H5.33008" stroke="white" stroke-width="1.3325" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.6599 11.3262H5.33008" stroke="white" stroke-width="1.3325" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_1706_31687">
+<rect width="15.99" height="15.99" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+    </button>
+    {% elseif step in ['payment'] %}
+    <button id="proceed-btn-payment" class="btn-proceed">
+      <p>{{'Pay Now'|t}}</p>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1706_31687)">
+<path d="M9.99361 1.33252H3.99751C3.64411 1.33252 3.3052 1.4729 3.05531 1.72279C2.80542 1.97268 2.66504 2.31159 2.66504 2.66499V13.3247C2.66504 13.6781 2.80542 14.017 3.05531 14.2669C3.3052 14.5168 3.64411 14.6572 3.99751 14.6572H11.9923C12.3457 14.6572 12.6846 14.5168 12.9345 14.2669C13.1844 14.017 13.3248 13.6781 13.3248 13.3247V4.66369L9.99361 1.33252Z" stroke="white" stroke-width="1.3325" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.32715 1.33252V3.99745C9.32715 4.35085 9.46753 4.68976 9.71742 4.93965C9.96731 5.18954 10.3062 5.32992 10.6596 5.32992H13.3245" stroke="white" stroke-width="1.3325" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.66254 5.99609H5.33008" stroke="white" stroke-width="1.3325" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.6599 8.66113H5.33008" stroke="white" stroke-width="1.3325" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.6599 11.3262H5.33008" stroke="white" stroke-width="1.3325" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_1706_31687">
+<rect width="15.99" height="15.99" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+    </button>
+    {% endif %}
+
+    </div>
+</div>
+
+<!-- Date and Guest picker popup for room listing page -->
+{% if step in ['room'] %}
+<div class="booking-modify-overlay" hidden></div>
+
+<div class="booking-modify-popup" hidden>
+  <div class="popup-header">
+    <h3>{{ 'Update Selection'|t }}</h3>
+    <button class="popup-close" aria-label="{{ 'Close'|t }}">✕</button>
+  </div>
+
+  <div class="popup-body">
+
+    {# -------------------------
+       Date picker
+       ------------------------- #}
+    <div class="hotel-search-item date-picker">
+      <input
+        type="text"
+        id="popup_date_range"
+        placeholder="{{ 'Check-in – Check-out'|t }}"
+        readonly
+      />
+    </div>
+
+    {# -------------------------
+       Guest picker
+       ------------------------- #}
+    <div id="hotelGuestPicker" data-guest-picker class="guest-picker">
+
+      <div class="guest-summary">
+        <span class="guest-summary-text">
+          2 Guests in 1 Room
+        </span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M12 10L8 6L4 10"
+                stroke="#CC0070"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div class="guest-dropdown" style="display: none;">
+        {# Adults #}
+        <div class="guest-row">
+          <div class="label">
+            {{ 'Adult'|t }}
+            <span class="age">{{ '/ Age 12+'|t }}</span>
+          </div>
+          <div class="counter">
+            <button class="minus" data-type="adults" aria-label="{{ 'Decrease adults'|t }}">−</button>
+            <span class="count" data-type="adults">2</span>
+            <button class="plus" data-type="adults" aria-label="{{ 'Increase adults'|t }}">+</button>
+          </div>
+        </div>
+
+        {# Children #}
+        <div class="guest-row">
+          <div class="label">
+            {{ 'Child'|t }}
+            <span class="age">{{ '/ Age 3+'|t }}</span>
+          </div>
+          <div class="counter">
+            <button class="minus" data-type="childs" aria-label="{{ 'Decrease children'|t }}">−</button>
+            <span class="count" data-type="childs">0</span>
+            <button class="plus" data-type="childs" aria-label="{{ 'Increase children'|t }}">+</button>
+          </div>
+        </div>
+
+        {# Infants #}
+        <div class="guest-row">
+          <div class="label">
+            {{ 'Infant'|t }}
+            <span class="age">{{ '/ Age 0+'|t }}</span>
+          </div>
+          <div class="counter">
+            <button class="minus" data-type="infants" aria-label="{{ 'Decrease infants'|t }}">−</button>
+            <span class="count" data-type="infants">0</span>
+            <button class="plus" data-type="infants" aria-label="{{ 'Increase infants'|t }}">+</button>
+          </div>
+        </div>
+
+        {# Rooms #}
+        <div class="guest-row">
+          <div class="label">
+            {{ 'Rooms'|t }}
+          </div>
+          <div class="counter">
+            <button class="minus" data-type="rooms" aria-label="{{ 'Decrease rooms'|t }}">−</button>
+            <span class="count" data-type="rooms">1</span>
+            <button class="plus" data-type="rooms" aria-label="{{ 'Increase rooms'|t }}">+</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <div class="popup-footer">
+    <button class="popup-apply button button--primary">
+      {{ 'Update'|t }}
+    </button>
+  </div>
+</div>
+{% endif %}
+
+<!-- End of Date and Guest picker popup for room listing page -->

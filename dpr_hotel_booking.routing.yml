@@ -1,0 +1,144 @@
+# Parent container (not clickable)
+dpr_hotel_booking.admin:
+  path: '/admin/config/services/dpr-hotel-booking'
+  defaults:
+    _title: 'Hotel Booking (SynXis)'
+  requirements:
+    _permission: 'administer site configuration'
+
+# 1. General configuration (Auth token)
+dpr_hotel_booking.settings:
+  path: '/admin/config/services/dpr-hotel-booking/settings'
+  defaults:
+    _form: '\Drupal\dpr_hotel_booking\Form\HotelBookingSettingsForm'
+    _title: 'General configuration'
+  requirements:
+    _permission: 'administer site configuration'
+
+# 2. Import hotel rooms
+dpr_hotel_booking.import:
+  path: '/admin/config/services/dpr-hotel-booking/import'
+  defaults:
+    _form: '\Drupal\dpr_hotel_booking\Form\HotelRoomImportForm'
+    _title: 'Import hotel rooms'
+  requirements:
+    _permission: 'administer site configuration'
+
+
+dpr_hotel_booking.hotel_listing:
+  path: '/list-hotels'
+  defaults:
+    _controller: '\Drupal\dpr_hotel_booking\Controller\HotelListingController::listHotels'
+    _title: 'Available Hotels'
+  requirements:
+    _permission: 'access content'
+
+dpr_hotel_booking.list_rooms:
+  path: '/list-rooms'
+  defaults:
+    _controller: '\Drupal\dpr_hotel_booking\Controller\HotelListingController::listRooms'
+    _title: 'Available Rooms'
+  requirements:
+    _permission: 'access content'
+
+dpr_hotel_booking.sync_prices:
+  path: '/admin/config/dpr-hotel-booking/sync-prices'
+  defaults:
+    _form: '\Drupal\dpr_hotel_booking\Form\SyncPricesForm'
+    _title: 'Sync Prices'
+  requirements:
+    _permission: 'administer site configuration'
+
+dpr_hotel_booking.booking_summary:
+  path: '/hotel-booking-summary'
+  defaults:
+    _controller: '\Drupal\dpr_hotel_booking\Controller\HotelBookingController::bookingSummary'
+    _title: 'Booking Summary'
+  requirements:
+    _access: 'TRUE'
+
+dpr_hotel_booking.save_cart:
+  path: '/booking/save-cart'
+  defaults:
+    _controller: '\Drupal\dpr_hotel_booking\Controller\HotelBookingController::saveCart'
+  requirements:
+    _access: 'TRUE'
+
+dpr_hotel_booking.reserve:
+  path: '/booking/reserve'
+  defaults:
+    _controller: '\Drupal\dpr_hotel_booking\Controller\HotelBookingController::reserve'
+  requirements:
+    _access: 'TRUE'
+
+dpr_hotel_booking.booking_confirmation:
+  path: '/booking/confirmation'
+  defaults:
+    _controller: '\Drupal\dpr_hotel_booking\Controller\HotelBookingController::bookingConfirmation'
+    _title: 'Booking Confirmed'
+  requirements:
+    _access: 'TRUE'
+
+dpr_hotel_booking.guest_checkout:
+  path: '/booking/guest-checkout'
+  defaults:
+    _controller: '\Drupal\dpr_hotel_booking\Controller\HotelListingController::guestCheckout'
+    _title: 'Guest checkout'
+  requirements:
+    _access: 'TRUE'
+
+dpr_hotel_booking.guest_checkout_crm:
+  path: '/guest-checkout-crm'
+  defaults:
+    _controller: '\Drupal\dpr_hotel_booking\Controller\HotelListingController::guestCheckoutCRM'
+    _title: 'Guest checkout CRM'
+  requirements:
+    _access: 'TRUE'
+
+dpr_hotel_booking.booking_payment:
+  path: '/booking/payment'
+  defaults:
+    _controller: '\Drupal\dpr_hotel_booking\Controller\HotelPaymentController::paymentPage'
+    _title: 'Payment'
+  requirements:
+    _access: 'TRUE'
+
+dpr_hotel_booking.auth_payment:
+  path: '/auth-payment'
+  defaults:
+    _controller: '\Drupal\dpr_hotel_booking\Controller\HotelPaymentController::authPayment'
+  requirements:
+    _access: 'TRUE'
+
+dpr_hotel_booking.capture_payment:
+  path: '/capture-payment'
+  defaults:
+    _controller: '\Drupal\dpr_hotel_booking\Controller\HotelPaymentController::capturePayment'
+  requirements:
+    _access: 'TRUE'
+
+dpr_hotel_booking.init_payment:
+  path: '/init-payment'
+  defaults:
+    _controller: '\Drupal\dpr_hotel_booking\Controller\HotelPaymentController::initPayment'
+  requirements:
+    _access: 'TRUE'
+
+dpr_hotel_booking.terms_conditions:
+  path: '/room/terms/{room_id}'
+  defaults:
+    _controller: '\Drupal\dpr_hotel_booking\Controller\HotelListingController::getTerms'
+    _title: 'Room Terms'
+  requirements:
+    _access: 'TRUE'
+  options:
+    _no_cache: 'TRUE'
+
+dpr_hotel_booking.booking_update_tempstore:
+  path: '/ajax/booking/update-tempstore'
+  defaults:
+    _controller: '\Drupal\dpr_hotel_booking\Controller\HotelListingController::updateTempstore'
+  requirements:
+    _access: 'TRUE'
+  options:
+    _format: 'json'

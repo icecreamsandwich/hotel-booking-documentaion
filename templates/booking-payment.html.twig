@@ -1,0 +1,79 @@
+<div class="payment-wrapper">
+    <div class="payment-section">
+          <div class="payment-box">
+            <h3>{{'Payment Method'|t}}</h3>
+            <p class="payment-subtitle">{{'Select a preferable payment method.'|t}}</p>
+
+            <div class="payment-options">
+              <button class="method active">{{ 'Credit Card'|t }}</button>
+              <button class="method">{{ 'Apple Pay'|t }}</button>
+            </div>
+          <fieldset class="payment-method-wrap">
+            <legend class="visually-hidden">{{ 'Payment method'|t }}</legend>
+          <div class="payment-listing">
+            <div class="radio-group">
+          <div class="theme-radio">
+            <input type="radio" id="card" name="payment-method" value="1" checked="checked">
+            <label for="card">{{ 'Card'|t }}</label>
+          </div>
+          <!-- <div class="theme-radio">
+            <input type="radio" id="applepay" name="payment-method" value="2">
+            <label for="applepay"><img src="../../{{ vgs_module_path }}/images/resources/apple-pay.svg" width="43px"
+            height="27px" alt="Applepay"></label>
+          </div>
+          <div class="theme-radio">
+            <input type="radio" id="samsungpay" name="payment-method" value="4">
+            <label for="samsungpay"><img src="../../{{ vgs_module_path }}/images/resources/samsung.svg" height="26"
+            alt="Samsungpay"></label>
+          </div>
+          <div class="theme-radio">
+            <input type="radio" id="paylater" name="payment-method" value="3">
+            <label for="paylater">{{ 'Buy now pay later with'|t }} <img src="../../{{ vgs_module_path }}/images/tabby.svg"
+            width="41px" height="16px" alt="Tabby Payment"></label>
+          </div> -->
+            </div>
+          </div>    
+
+            <!-- Load the payment component from NI -->
+            <div id="hotel-mount-id"></div>   
+
+            <div class="payment-list terms-condition">
+          <h5 class="title">{{ 'Terms & Conditions'|t }}</h5>
+          <p>{{ 'Please read and acknowledge the following  to proceed with the payment:'|t }}</p>
+          <form>
+              <div class="form-check">
+                  <input type="checkbox" class="form-check-input" id="payment-terms" value="1">
+                  <label class="form-check-label" for="payment-terms">
+                      {{ 'I agree to the <a target="_blank" href="@terms_url">Terms & Conditions</a>.'|t({
+                      '@terms_url': path('entity.node.canonical', {'node': 271 })
+                      }) }}
+                  </label>
+              </div>
+          </form>
+            </div>
+          </fieldset>
+          </div>    
+
+    </div>
+
+    <section class="modal fade" id="getOtpBooking" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+              <div class="modal-header">
+                  <h3 class="modal-title">{{ 'Please confirm booking'|t }}</h3>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i class="icon-close"></i></button>
+              </div>
+              <div class="modal-body">
+                  <div id="confirmBookingPopupHotel" class="ticket-info-content" style="height: 600px"></div>
+              </div>
+          </div>
+      </div>
+    </section>
+
+
+    {% include '@dpr_hotel_booking/booking-progress.html.twig' with {
+    current_step: 'payment',
+    } %}
+
+</div>
+    </div>

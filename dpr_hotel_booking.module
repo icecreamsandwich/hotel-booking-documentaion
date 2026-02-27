@@ -1,0 +1,289 @@
+<?php
+
+use Drupal\node\Entity\Node;
+
+/**
+ * Implements hook_theme().
+ */
+function dpr_hotel_booking_theme($existing, $type, $theme, $path)
+{
+
+  return [
+    'hotel_search_block' => [
+      'template' => 'hotel-search-block',
+      'variables' => [],
+    ],
+     'booking_payment' => [
+      'template' => 'booking-payment',
+      'variables' => [
+        'vgs_module_path' => NULL,
+        'isIos' => NULL,
+        'nights' => NULL,
+        'rooms' => NULL,
+        'guests' => NULL,
+        'current_route' => NULL,
+        'back_url' => NULL,
+        'grand_total' => NULL,
+      ],
+    ],
+     'booking_guest_checkout' => [
+      'template' => 'booking-guest-checkout',
+      'variables' => [
+        'current_route' => NULL,
+        'back_url' => NULL,
+        'vgs_module_path' => NULL,
+        'nights' => NULL,
+        'rooms' => NULL,
+        'guests' => NULL,
+        'countries' => NULL,
+        'country_phone_code' => NULL,
+        'grand_total' => NULL,
+      ],
+    ],
+    'hotel_listing' => [
+      'template' => 'hotel-listing',
+      'variables' => [
+        'hotels' => [],
+        'nights' => NULL,
+        'rooms' => NULL,
+        'guests' => NULL,
+        'current_route' => NULL,
+        'back_url' => NULL,
+      ],
+    ],
+    'list_rooms' => [
+      'template' => 'list-rooms',
+      'variables' => [
+        'room_rates' => [],
+        'hotel_name' => '',
+        'nights' => NULL,
+        'rooms' => NULL,
+        'guests' => NULL,
+        'current_route' => NULL,
+        'back_url' => NULL,
+      ],
+    ],
+    'hotel_booking_summary' => [
+      'template' => 'hotel-booking-summary',
+      'variables' => [
+        'nights' => NULL,
+        'rooms' => NULL,
+        'guests' => NULL,
+        'current_route' => NULL,
+        'back_url' => NULL,
+        'hotel_name' => NULL,
+        'room_name' => NULL,
+        'hotel_image' => NULL,
+        'cart_items' => NULL,
+        'subtotal' => NULL,
+        'total_before_tax' => NULL,
+        'vat' => NULL,
+        'grand_total' => NULL,
+      ],
+    ],
+
+    'booking_confirmation' => [
+      'template' => 'booking-confirmation',
+      'variables' => [
+        'nights' => NULL,
+        'rooms' => NULL,
+        'checkin' => NULL,
+        'checkout' => NULL,
+        'guests' => NULL,
+        'current_route' => NULL,
+        'hotel_name' => NULL,
+        'hotel_image' => NULL,
+        'cart_items' => NULL,
+        'subtotal' => NULL,
+        'total_before_tax' => NULL,
+        'vat' => NULL,
+        'grand_total' => NULL,
+        'room_name' => NULL,
+        'room_features' => NULL,
+        'rate_code' => NULL,
+        'grand_total' => NULL,
+        'booking_email' => NULL,
+        'booking_name' => NULL,
+        'reference_id' => NULL,
+        'confirmation' => NULL,
+      ],
+    ],
+  ];
+}
+
+
+/**
+ * Start price sync batch.
+ */
+function dpr_hotel_booking_start_price_sync()
+{
+  $operations = [];
+
+  // Load hotels with external ID
+  $hotel_ids = \Drupal::entityQuery('node')
+    ->accessCheck(TRUE)
+    ->condition('type', 'hotel')
+    ->exists('field_hotel_id')
+    ->execute();
+
+  foreach ($hotel_ids as $hid) {
+    $operations[] = [
+      'dpr_hotel_booking_process_hotel_rates',
+      [$hid],
+    ];
+  }
+
+  $batch = [
+    'title' => t('Syncing hotel prices'),
+    'operations' => $operations,
+    'finished' => 'dpr_hotel_booking_price_sync_finished',
+  ];
+
+  batch_set($batch);
+}
+
+
+/**
+ * Batch operation: process one hotel.
+ */
+function dpr_hotel_booking_process_hotel_rates($hotel_nid, &$context)
+{
+  $hotel = Node::load($hotel_nid);
+  if (!$hotel) {
+    return;
+  }
+
+  $config = \Drupal::config('dpr_hotel_booking.settings');
+
+  /** @var \GuzzleHttp\ClientInterface $http */
+  $http = \Drupal::service('http_client');
+
+  /** @var \Drupal\dpr_hotel_booking\Service\AuthService $auth */
+  $auth = \Drupal::service('dpr_hotel_booking.auth');
+
+  $endpoint = $config->get('base_url') . $config->get('api_end_point_sync_prices');
+
+  try {
+    $response = $http->get($endpoint, [
+      'headers' => [
+        'Authorization' => 'Bearer ' . $auth->getToken(),
+        'Accept' => 'application/json',
+        'Context' => $config->get('business_context'),
+      ],
+      'query' => [
+        'chainId' => $config->get('chain_id'),
+        'hotelId' => $hotel->get('field_hotel_id')->value,
+        'view' => $config->get('view'),
+      ],
+      'timeout' => 60,
+    ]);
+
+    $data = json_decode($response->getBody()->getContents(), TRUE);
+
+    if (!empty($data['rateList'])) {
+      dpr_hotel_booking_update_room_rates($hotel, $data['rateList']);
+    }
+  } catch (\Throwable $e) {
+    \Drupal::logger('dpr_hotel_booking')
+      ->error('Rate sync failed for hotel @nid: @msg', [
+        '@nid' => $hotel_nid,
+        '@msg' => $e->getMessage(),
+      ]);
+  }
+}
+
+
+/**
+ * Update room content with rate data.
+ */
+function dpr_hotel_booking_update_room_rates(Node $hotel, array $rates)
+{
+  $hotel_external_id = $hotel->get('field_hotel_id')->value;
+  \Drupal::logger('dpr_hotel_booking')->notice('Updating rates for hotel ID: @id', ['@id' => $hotel_external_id]);
+  foreach ($rates as $rate) {
+    $rate_code = $rate['Code'];
+
+    // Find room matching rate code + hotel
+    $room_ids = \Drupal::entityQuery('node')
+      ->accessCheck(TRUE)
+      ->condition('type', 'hotel_rooms')
+      // ->condition('field_rate_code', $rate_code)
+      ->condition('field_hotel_id', $hotel_external_id)
+      ->execute();
+
+    if (empty($room_ids)) {
+      continue;
+    }
+
+    foreach ($room_ids as $rid) {
+      $room = Node::load($rid);
+
+      $room->set('field_rate_category', $rate['CategoryCode'] ?? '');
+      $room->set('field_currency', $rate['CurrencyCode'] ?? '');
+      $room->set('field_rate_type', $rate['Type'] ?? '');
+      $room->set('field_base_rate_code', $rate['BaseRateCode'] ?? '');
+      $room->set('field_rate_description', $rate['Details']['Description'] ?? '');
+
+      // Indicators
+      $room->set('field_tax_inclusive', (bool) ($rate['Details']['Indicators']['TaxInclusive'] ?? FALSE));
+      $room->set('field_commissionable', (bool) ($rate['Details']['Indicators']['Commissionable'] ?? FALSE));
+
+      // Channel codes
+      if (!empty($rate['Details']['ChannelList'])) {
+        $channels = array_column($rate['Details']['ChannelList'], 'Code');
+        $room->set('field_channel_codes', $channels);
+      }
+
+      $room->save();
+    }
+  }
+}
+
+/**
+ * Batch finished callback.
+ */
+function dpr_hotel_booking_price_sync_finished($success, $results, $operations)
+{
+  if ($success) {
+    \Drupal::messenger()->addStatus(t('Hotel prices synced successfully.'));
+  } else {
+    \Drupal::messenger()->addError(t('Price sync failed.'));
+  }
+}
+
+/**
+ * Implements hook_preprocess_page().
+ */
+
+function dpr_hotel_booking_preprocess_page(array &$variables){
+  $current_path = \Drupal::service('path.current')->getPath();
+  $vgsModulePath = \Drupal::moduleHandler()->getModule('dpr_vgs')->getPath();
+  $loader_url = \Drupal::service('file_url_generator')
+  ->generateAbsoluteString($vgsModulePath . '/images/resources/loader.gif');
+  $url = \Drupal::service('path_alias.manager')->getAliasByPath($current_path);
+
+  $path_system = trim($current_path, '/');
+  $path_alias  = trim($url, '/');
+  $target_paths = ["booking/guest-checkout", "booking/payment"];
+  
+  if (in_array($path_system, $target_paths, TRUE) || in_array($path_alias, $target_paths, TRUE)) {
+    $variables['vgs_module_path'] = $vgsModulePath;
+    $variables['#cache']['max-age'] = 0;
+    $variables['page']['content']['#prefix'] = '<div class="dark-background">';
+    $variables['page']['content']['#suffix'] =
+      '</div>
+      <section class="cart-popup"></section>
+      <section class="theme-loader">
+        <img src="' . $loader_url . '" alt="loader" loading="lazy" />
+      </section>';
+  } else {
+    $is_admin_url = \Drupal::service('router.admin_context')->isAdminRoute();
+    if (empty($is_admin_url)) {
+      $variables['page']['content']['#suffix'] =
+        '<section class="cart-popup"></section>
+         <section class="theme-loader">
+           <img src="' . $loader_url . '" alt="loader" loading="lazy" />
+         </section>';
+    }
+  }
+}

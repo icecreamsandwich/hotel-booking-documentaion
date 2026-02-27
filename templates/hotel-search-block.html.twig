@@ -1,0 +1,126 @@
+<div class="hotel-search-container">
+
+  <div class="hotel-search-header">
+    <h1 class="title">{{ 'Complimentary park access with every hotel booking'|t }}</h1>
+    <p class="hotel-search-subtitle">
+      {{ 'Stay more, get more: extra parks and perks.'|t }}
+    </p>
+  </div>
+
+  <form id="hotel-search-form" class="hotel-search-form">
+    <div class="hotel-search-box">
+      <!-- Date Range -->
+      <div class="hotel-search-item date-picker">
+        <div class="input-with-icon">
+          <div class="input-wrapper">
+            <div class="calendar-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7.99658 1.99915V5.998" stroke="#CC0070" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M15.9932 1.99915V5.998" stroke="#CC0070" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M18.9919 3.99829H4.9977C3.89359 3.99829 2.99854 4.89335 2.99854 5.99746V19.9916C2.99854 21.0957 3.89359 21.9908 4.9977 21.9908H18.9919C20.096 21.9908 20.991 21.0957 20.991 19.9916V5.99746C20.991 4.89335 20.096 3.99829 18.9919 3.99829Z" stroke="#CC0070" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2.99854 9.99585H20.991" stroke="#CC0070" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <div class="label-with-input">
+              <span class="label">{{ 'CHECK-IN / CHECK-OUT'|t }}</span>
+              <input type="text" id="date_range" placeholder="{{ 'Select your dates'|t }}" readonly required />
+            </div>
+          </div>
+          <div class="chevron">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 7.5L10 12.5L15 7.5" stroke="#737373" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Guests & Rooms -->
+      <div class="hotel-search-item guests" id="guestPicker">
+        <div class="input-with-icon">
+          <div class="input-wrapper">
+            <div class="guest-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18.9922 20.9913V18.9921C18.9922 17.9317 18.571 16.9147 17.8211 16.1649C17.0713 15.415 16.0543 14.9938 14.9939 14.9938H8.99638C7.93596 14.9938 6.91896 15.415 6.16913 16.1649C5.4193 16.9147 4.99805 17.9317 4.99805 18.9921V20.9913" stroke="#CC0070" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M11.9949 10.9954C14.2031 10.9954 15.9932 9.20533 15.9932 6.99711C15.9932 4.78889 14.2031 2.99878 11.9949 2.99878C9.7867 2.99878 7.99658 4.78889 7.99658 6.99711C7.99658 9.20533 9.7867 10.9954 11.9949 10.9954Z" stroke="#CC0070" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <div class="label-with-input guest-summary">
+              <span class="label">{{ 'GUESTS & ROOMS'|t }}</span>
+              <div class="guest-summary-text">2 {{ 'Guests'|t }} {{ 'in'|t }} 1 {{ 'Room'|t }}</div>
+            </div>
+          </div>
+          <div class="chevron">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 7.5L10 12.5L15 7.5" stroke="#737373" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="guest-dropdown">
+          <div class="guest-row">
+            <div class="guest-info">
+              <span class="guest-label">{{ 'Adult'|t }}</span>
+              <span class="guest-age">{{ '/ age 12+'|t }}</span>
+            </div>
+
+            <div class="guest-counter">
+              <button class="minus" data-type="adults">−</button>
+              <span class="count" data-type="adults">2</span>
+              <button class="plus" data-type="adults">+</button>
+            </div>
+          </div>
+
+          <div class="guest-row">
+            <div class="guest-info">
+              <span class="guest-label">{{ 'Child'|t }}</span>
+              <span class="guest-age">{{ '/ age 3+'|t }}</span>
+            </div>
+
+            <div class="guest-counter">
+              <button class="minus" data-type="childs">−</button>
+              <span class="count" data-type="childs">0</span>
+              <button class="plus" data-type="childs">+</button>
+            </div>
+          </div>
+
+          <div class="guest-row">
+            <div class="guest-info">
+              <span class="guest-label">{{ 'Infant'|t }}</span>
+              <span class="guest-age">{{ '/ age 0+'|t }}</span>
+            </div>
+
+            <div class="guest-counter">
+              <button class="minus" data-type="infants">−</button>
+              <span class="count" data-type="infants">0</span>
+              <button class="plus" data-type="infants">+</button>
+            </div>
+          </div>
+
+          <div class="guest-row">
+            <div class="guest-info">
+              <span class="guest-label">{{ 'Rooms'|t }}</span>
+            </div>
+
+            <div class="guest-counter">
+              <button class="minus" data-type="rooms">−</button>
+              <span class="count" data-type="rooms">1</span>
+              <button class="plus" data-type="rooms">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Submit -->
+      <div class="hotel-search-item submit">
+        <button type="submit" class="btn-find-hotels">
+          {{ 'Check Availability'|t }}
+        </button>
+      </div>
+
+    </div>
+
+  </form>
+</div>

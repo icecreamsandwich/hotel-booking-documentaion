@@ -1,0 +1,287 @@
+<div class="booking-confirmation-wrapper">
+<div class="booking-confirmation-section">
+    <div id="booking-ticket-pdf">
+    {# ===============================
+    # HEADER
+    # =============================== #}
+    
+    <div class="confirmation-card">
+
+      <div class="confirmation-header">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M58.1261 26.6624C59.3437 32.6383 58.4759 38.851 55.6674 44.2645C52.8588 49.678 48.2793 53.965 42.6925 56.4106C37.1057 58.8563 30.8493 59.3128 24.9667 57.7039C19.0841 56.0951 13.9308 52.5181 10.3663 47.5696C6.80171 42.6211 5.04135 36.6002 5.37874 30.5109C5.71614 24.4216 8.13089 18.6319 12.2203 14.1075C16.3097 9.58312 21.8266 6.5974 27.851 5.64828C33.8753 4.69915 40.043 5.844 45.3254 8.89189" stroke="#CC0070" stroke-width="5.3325" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M23.9961 29.3288L31.9948 37.3275L58.6573 10.665" stroke="#CC0070" stroke-width="5.3325" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h1>{{ 'Booking Confirmed!'|t }}</h1>
+        <p>{{ 'Your hotel booking details have been sent to your email address.'|t }}</p>
+      </div>
+      {# ===============================
+      # STAY SUMMARY
+      # =============================== #}
+      <div class="stay-summary">
+        <div class="hotel-image">
+          {% if hotel_image %}
+            <img src="{{ hotel_image }}" alt="{{ hotel_name }}">
+          {% endif %}
+        </div>
+
+        <div class="stay-details">
+          <small>{{ 'Your stay at'|t }}</small>
+          <h2>{{ hotel_name }}</h2>
+
+          {% if confirmation.reservationId is defined %}
+            <p class="order-number">
+              {{ 'Order Number:'|t }} <span>{{ confirmation.reservationId }}</span>
+            </p>
+          {% endif %}
+
+          <div class="stay-meta">
+            <div class="stay-meta-section">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6.66602 1.66663V4.99996" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M13.334 1.66663V4.99996" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M15.8333 3.33337H4.16667C3.24619 3.33337 2.5 4.07957 2.5 5.00004V16.6667C2.5 17.5872 3.24619 18.3334 4.16667 18.3334H15.8333C16.7538 18.3334 17.5 17.5872 17.5 16.6667V5.00004C17.5 4.07957 16.7538 3.33337 15.8333 3.33337Z" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2.5 8.33337H17.5" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div class="check-in-out-text">
+                <div class="meta-item checkin">
+                  <strong>{{ 'Check-in'|t }}</strong>
+                  <span>{{ checkin }}</span>
+                </div>
+                <div class="meta-item checkout">
+                  <strong>{{ 'Check-out'|t }}</strong>
+                  <span>{{ checkout }}</span>
+                  <small>({{ nights }} {{ 'night'|t }})</small>
+                </div>
+              </div>
+            </div>
+            <div class="stay-meta-section">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15.8327 17.5V15.8333C15.8327 14.9493 15.4815 14.1014 14.8564 13.4763C14.2312 12.8512 13.3834 12.5 12.4993 12.5H7.49935C6.61529 12.5 5.76745 12.8512 5.14233 13.4763C4.5172 14.1014 4.16602 14.9493 4.16602 15.8333V17.5" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9.99935 9.16667C11.8403 9.16667 13.3327 7.67428 13.3327 5.83333C13.3327 3.99238 11.8403 2.5 9.99935 2.5C8.1584 2.5 6.66602 3.99238 6.66602 5.83333C6.66602 7.67428 8.1584 9.16667 9.99935 9.16667Z" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div class="meta-item guests">
+                <strong>{{ 'Guests'|t }}</strong>
+                <span>{{ guests }} {{ 'Guest(s)'|t }}</span>
+              </div>
+            </div>
+            <div class="stay-meta-section">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1.66602 16.6667V10C1.66602 9.55801 1.84161 9.13409 2.15417 8.82153C2.46673 8.50897 2.89065 8.33337 3.33268 8.33337H16.666C17.108 8.33337 17.532 8.50897 17.8445 8.82153C18.1571 9.13409 18.3327 9.55801 18.3327 10V16.6667" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3.33398 8.33337V5.00004C3.33398 4.55801 3.50958 4.13409 3.82214 3.82153C4.1347 3.50897 4.55862 3.33337 5.00065 3.33337H15.0007C15.4427 3.33337 15.8666 3.50897 16.1792 3.82153C16.4917 4.13409 16.6673 4.55801 16.6673 5.00004V8.33337" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10 3.33337V8.33337" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M1.66602 14.9999H18.3327" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div class="meta-item rooms">
+                <strong>{{ 'Rooms'|t }}</strong>
+                <span>{{ rooms }} {{ 'Room'|t }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {# ===============================
+      # ACCOMMODATION
+      # =============================== #}
+      <div class="confirmation-section" id="confirmation-section">
+        <h3>{{ 'Your Accommodation'|t }}</h3>
+        <div class="accommodation-box-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 19.9917V11.995C2 11.4648 2.21063 10.9563 2.58554 10.5814C2.96046 10.2065 3.46895 9.99585 3.99917 9.99585H19.9925C20.5227 9.99585 21.0312 10.2065 21.4061 10.5814C21.781 10.9563 21.9917 11.4648 21.9917 11.995V19.9917" stroke="#CC0070" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3.99805 9.99579V5.99746C3.99805 5.46725 4.20867 4.95875 4.58359 4.58383C4.95851 4.20892 5.467 3.99829 5.99721 3.99829H17.9922C18.5224 3.99829 19.0309 4.20892 19.4058 4.58383C19.7808 4.95875 19.9914 5.46725 19.9914 5.99746V9.99579" stroke="#CC0070" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M11.9941 3.99829V9.99657" stroke="#CC0070" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 17.9924H21.9917" stroke="#CC0070" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="accommodation-box">
+            <strong>1× {{ room_name }}</strong>
+              <small> {{ room_code }}</small>
+            <!-- <small>Selected Package</small> -->
+          </div>
+        </div>
+      </div>
+
+      {# ===============================
+      # PARK ACCESS
+      # =============================== #}
+      <div class="park-access-section">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 8.99614C2.79532 8.99614 3.55806 9.31207 4.12044 9.87445C4.68281 10.4368 4.99875 11.1996 4.99875 11.9949C4.99875 12.7902 4.68281 13.5529 4.12044 14.1153C3.55806 14.6777 2.79532 14.9936 2 14.9936V16.9928C2 17.523 2.21063 18.0315 2.58554 18.4064C2.96046 18.7813 3.46895 18.992 3.99917 18.992H19.9925C20.5227 18.992 21.0312 18.7813 21.4061 18.4064C21.781 18.0315 21.9917 17.523 21.9917 16.9928V14.9936C21.1964 14.9936 20.4336 14.6777 19.8712 14.1153C19.3089 13.5529 18.9929 12.7902 18.9929 11.9949C18.9929 11.1996 19.3089 10.4368 19.8712 9.87445C20.4336 9.31207 21.1964 8.99614 21.9917 8.99614V6.99697C21.9917 6.46676 21.781 5.95826 21.4061 5.58335C21.0312 5.20843 20.5227 4.9978 19.9925 4.9978H3.99917C3.46895 4.9978 2.96046 5.20843 2.58554 5.58335C2.21063 5.95826 2 6.46676 2 6.99697V8.99614Z" stroke="#16A34A" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12.9941 4.9978V6.9978" stroke="#16A34A" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12.9941 16.9929V18.9929" stroke="#16A34A" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12.9941 10.9954V12.9954" stroke="#16A34A" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="park-access">
+          <strong>{{ 'Park Access Included!'|t }}</strong>
+          <p>
+            {{ 'Your stay includes a complimentary Pick a Park Ticket for each guest.'|t }}
+          </p>
+        </div>
+      </div>
+
+      {# ===============================
+      # TRANSPORT & ACCESSIBILITY
+      # =============================== #}
+      <div class="section transportation-section">
+        <h3>{{ 'Transportation & Accessibility'|t }}</h3>
+        <div class="features-grid">
+          <div class="feature-grid-box">
+            <div class="icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11.9941 3.99927V1.99927" stroke="#333333" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M11.9941 19.9924V17.9924" stroke="#333333" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4 11.9951H2" stroke="#333333" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M21.9922 11.9951H19.9922" stroke="#333333" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M14.9947 16.9928C15.8339 16.3634 16.4538 15.486 16.7665 14.4847C17.0793 13.4835 17.0691 12.4092 16.7374 11.414C16.4057 10.4189 15.7693 9.55332 14.9183 8.93998C14.0673 8.32663 13.0449 7.99658 11.996 7.99658C10.947 7.99658 9.9246 8.32663 9.07363 8.93998C8.22266 9.55332 7.58624 10.4189 7.25452 11.414C6.92281 12.4092 6.91261 13.4835 7.22538 14.4847C7.53815 15.486 8.15803 16.3634 8.99721 16.9928" stroke="#333333" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8.99609 16.9929H14.9944" stroke="#333333" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8.99609 11.9955C8.99609 12.7909 9.31207 13.5537 9.87452 14.1162C10.437 14.6786 11.1998 14.9946 11.9952 14.9946C12.7907 14.9946 13.5535 14.6786 14.1159 14.1162C14.6784 13.5537 14.9944 12.7909 14.9944 11.9955C14.9944 11.2001 14.6784 10.4372 14.1159 9.87476C13.5535 9.31232 12.7907 8.99634 11.9952 8.99634C11.1998 8.99634 10.437 9.31232 9.87452 9.87476C9.31207 10.4372 8.99609 11.2001 8.99609 11.9955Z" stroke="#333333" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M18.3534 5.63827L16.9434 4.22827" stroke="#333333" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M7.04672 18.3529L5.63672 16.9429" stroke="#333333" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M5.63672 5.63827L7.04672 4.22827" stroke="#333333" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M18.3534 18.3529L16.9434 16.9429" stroke="#333333" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>  
+            </div>
+            <div class="feature">
+              <strong>{{ 'Buggy Shuttle Services'|t }}</strong>
+              <p>{{ 'From arrival point to tent/villa'|t }}</p>
+            </div>
+          </div>
+          <div class="feature-grid-box">
+            <div class="icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8.99609 9.99585V15.9941" stroke="#333333" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M14.9941 9.99585V15.9941" stroke="#333333" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M11.9941 9.99585V15.9941" stroke="#333333" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M5.99805 9.99585V15.9941" stroke="#333333" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M17.9922 9.99585V15.9941" stroke="#333333" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2.99805 9.99585H20.9905" stroke="#333333" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3.99805 17.9924H19.9914" stroke="#333333" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2 9.99592C2 9.73082 2.10531 9.47657 2.29277 9.28911C2.48023 9.10165 2.73448 8.99634 2.99958 8.99634H20.9921C21.2572 8.99634 21.5114 9.10165 21.6989 9.28911C21.8864 9.47657 21.9917 9.73082 21.9917 9.99592V15.9934C21.9917 16.2585 21.8864 16.5128 21.6989 16.7002C21.5114 16.8877 21.2572 16.993 20.9921 16.993H2.99958C2.73448 16.993 2.48023 16.8877 2.29277 16.7002C2.10531 16.5128 2 16.2585 2 15.9934V9.99592Z" stroke="#333333" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="feature">
+              <strong>{{ 'Parking'|t }}</strong>
+              <p>{{ 'Dedicated onsite parking available'|t }}</p>
+            </div>
+          </div>
+          <div class="feature-grid-box">
+            <div class="icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19.9914 12.9946C19.9914 17.9926 16.4928 20.4915 12.3346 21.9409C12.1168 22.0147 11.8803 22.0112 11.6649 21.9309C7.49659 20.4915 3.99805 17.9926 3.99805 12.9946V5.99756C3.99805 5.73246 4.10336 5.47821 4.29082 5.29075C4.47828 5.10329 4.73252 4.99798 4.99763 4.99798C6.9968 4.99798 9.49576 3.79848 11.235 2.27911C11.4468 2.09819 11.7162 1.99878 11.9947 1.99878C12.2732 1.99878 12.5426 2.09819 12.7544 2.27911C14.5037 3.80847 16.9926 4.99798 18.9918 4.99798C19.2569 4.99798 19.5112 5.10329 19.6986 5.29075C19.8861 5.47821 19.9914 5.73246 19.9914 5.99756V12.9946Z" stroke="#333333" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="feature">
+              <strong>{{ 'Safety'|t }}</strong>
+              <p>{{ '24/7 security & emergency support'|t }}</p>
+            </div>
+          </div>
+          <div class="feature-grid-box">
+            <div class="icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.99552 5.99812C11.0998 5.99812 11.9949 5.10294 11.9949 3.99869C11.9949 2.89444 11.0998 1.99927 9.99552 1.99927C8.89127 1.99927 7.99609 2.89444 7.99609 3.99869C7.99609 5.10294 8.89127 5.99812 9.99552 5.99812Z" stroke="#333333" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9.99609 5.99756V11.9951L14.994 14.9938" stroke="#333333" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9.99661 11.9951H4.99805" stroke="#333333" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9.99661 17.9924H4.99805" stroke="#333333" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M18.993 11.9951H14.9941" stroke="#333333" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M18.993 17.9924H14.9941" stroke="#333333" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M13.9941 11.9951V17.9934" stroke="#333333" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9.99638 21.9908C12.2046 21.9908 13.9947 20.2007 13.9947 17.9925C13.9947 15.7843 12.2046 13.9941 9.99638 13.9941C7.78816 13.9941 5.99805 15.7843 5.99805 17.9925C5.99805 20.2007 7.78816 21.9908 9.99638 21.9908Z" stroke="#333333" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M18.9925 21.9908C21.2007 21.9908 22.9908 20.2007 22.9908 17.9925C22.9908 15.7843 21.2007 13.9941 18.9925 13.9941C16.7843 13.9941 14.9941 15.7843 14.9941 17.9925C14.9941 20.2007 16.7843 21.9908 18.9925 21.9908Z" stroke="#333333" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="feature">
+              <strong>{{ 'Wheelchair Accessible'|t }}</strong>
+              <p>{{ 'Accessible tents & facilities'|t }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {# ===============================
+      # IN-ROOM AMENITIES
+      # =============================== #}
+      {% if room_features %}
+        <div class="section amenities-grid-section">
+          <h3>{{ 'In-room Amenities'|t }}</h3>
+
+          <div class="amenities-grid">
+            {% for feature in room_features %}
+              <div class="amenity">
+                <div class="amenity-icon"></div>
+                <span>{{ feature.label }}</span>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      {# ===============================
+      # CHECK-IN / CHECK-OUT
+      # =============================== #}
+      <div class="section info-list-section">
+        <h3>{{ 'Check-in & Check-out'|t }}</h3>
+        <ul class="info-list">
+          <li>{{ 'Check-in'|t }}: <strong>3:00 PM</strong></li>
+          <li>{{ 'Check-out'|t }}: <strong>12:00 PM</strong></li>
+          <li>{{ 'Early check-in / late check-out available upon request'|t }}</li>
+        </ul>
+      </div>
+
+      {# ===============================
+      # TERMS
+      # =============================== #}
+      <div class="section info-list-section terms-condition">
+        <h3>{{ 'Terms & Conditions'|t }}</h3>
+        <ul class="info-list">
+          <li>{{ 'Free cancellation up to 48 hours before check-in.'|t }}</li>
+          <li>{{ 'Within 48 hours, a one-night charge may apply.'|t }}</li>
+          <li>{{ 'Refunds processed within 7–14 business days.'|t }}</li>
+          <li>{{ 'Park access subject to operating hours.'|t }}</li>
+        </ul>
+      </div>
+
+      {# ===============================
+      # TOTAL PAID
+      # =============================== #}
+      <div class="total-paid">
+        {{ 'Total Paid'|t }}:
+        <span class="icon-dirham-symbol">
+          {{ grand_total|number_format(2) }}
+        </span>
+      </div>
+
+      {# ===============================
+      # ACTIONS
+      # =============================== #}
+      <div class="confirmation-actions">
+        <a style="cursor:pointer" id="download-booking-pdf" class="btn btn-primary"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M13.9902 9.99365V12.6586C13.9902 13.012 13.8499 13.3509 13.6 13.6008C13.3501 13.8507 13.0112 13.9911 12.6578 13.9911H3.33051C2.97712 13.9911 2.6382 13.8507 2.38832 13.6008C2.13843 13.3509 1.99805 13.012 1.99805 12.6586V9.99365" stroke="white" stroke-width="1.3325" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M4.66406 6.66235L7.99523 9.99352L11.3264 6.66235" stroke="white" stroke-width="1.3325" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M7.99414 9.99358V1.99878" stroke="white" stroke-width="1.3325" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <span>{{ 'Download PDF'|t }}</span></a>
+        <a href="mailto:{{ booking_email }}?subject={{ 'Booking Confirmation - ' ~ confirmation.reservationId|url_encode }}&body={{ ('Hello ' ~ booking_name ~ ',' ~ "\r\n\r\n" ~' Here is your confirmation reference with regards to the DPR hotel booking: ' ~ reference_id)|url_encode }}" class="btn btn-dark"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M13.3242 2.66504H2.6645C1.9286 2.66504 1.33203 3.2616 1.33203 3.99751V11.9923C1.33203 12.7282 1.9286 13.3248 2.6645 13.3248H13.3242C14.0601 13.3248 14.6567 12.7282 14.6567 11.9923V3.99751C14.6567 3.2616 14.0601 2.66504 13.3242 2.66504Z" stroke="white" stroke-width="1.3325" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14.6567 4.66357L8.68059 8.4611C8.4749 8.58997 8.23708 8.65832 7.99436 8.65832C7.75164 8.65832 7.51383 8.58997 7.30814 8.4611L1.33203 4.66357" stroke="white" stroke-width="1.3325" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <span>{{ 'Send to Email'|t }}</span></a>
+      </div>
+
+      <div class="back-home">
+        <a href="/hotel-booking"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g clip-path="url(#clip0_3187_24435)">
+  <path d="M9.99349 13.991V8.66111C9.99349 8.48441 9.9233 8.31495 9.79836 8.19001C9.67342 8.06507 9.50396 7.99487 9.32726 7.99487H6.66233C6.48563 7.99487 6.31617 8.06507 6.19123 8.19001C6.06629 8.31495 5.99609 8.48441 5.99609 8.66111V13.991" stroke="#333333" stroke-width="1.3325" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1.99805 6.66228C1.998 6.46845 2.04024 6.27695 2.12182 6.10113C2.20341 5.9253 2.32237 5.7694 2.47041 5.64428L7.13404 1.64755C7.37454 1.44428 7.67926 1.33276 7.99415 1.33276C8.30904 1.33276 8.61375 1.44428 8.85425 1.64755L13.5179 5.64428C13.6659 5.7694 13.7849 5.9253 13.8665 6.10113C13.9481 6.27695 13.9903 6.46845 13.9902 6.66228V12.6584C13.9902 13.0118 13.8499 13.3507 13.6 13.6006C13.3501 13.8505 13.0112 13.9909 12.6578 13.9909H3.33051C2.97712 13.9909 2.6382 13.8505 2.38832 13.6006C2.13843 13.3507 1.99805 13.0118 1.99805 12.6584V6.66228Z" stroke="#333333" stroke-width="1.3325" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <defs>
+  <clipPath id="clip0_3187_24435">
+  <rect width="15.99" height="15.99" fill="white"/>
+  </clipPath>
+  </defs>
+  </svg>
+  <span>{{ 'Back to Home'|t }}</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+</div>

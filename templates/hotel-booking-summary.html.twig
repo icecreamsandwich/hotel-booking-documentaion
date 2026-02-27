@@ -1,0 +1,145 @@
+<div class="booking-summary-page">
+
+  <div class="booking-summary-layout">
+
+    {# LEFT CARD #}
+    <div class="summary-card summary-left">
+
+      <div class="stay-card">
+        {% if hotel_image %}
+          <img
+            src="{{ hotel_image }}"
+            alt="{{ hotel_name }}"
+            class="hotel-image"
+          />
+        {% endif %}
+        <div class="stay-info">
+          <small>{{ 'Your stay at'|t }}</small>
+          <h3>{{ hotel_name }}</h3>
+
+          <div class="stay-dates">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6.66699 1.66663V4.99996" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13.333 1.66663V4.99996" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M15.8333 3.33337H4.16667C3.24619 3.33337 2.5 4.07957 2.5 5.00004V16.6667C2.5 17.5872 3.24619 18.3334 4.16667 18.3334H15.8333C16.7538 18.3334 17.5 17.5872 17.5 16.6667V5.00004C17.5 4.07957 16.7538 3.33337 15.8333 3.33337Z" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2.5 8.33337H17.5" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="dates-nights">
+              <p>{{ dates }}</p>
+              <p> ({{ nights }} {{ 'night'|t }})</p>
+            </div>
+          </div>
+
+          <div class="stay-guests">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M15.8337 17.5V15.8333C15.8337 14.9493 15.4825 14.1014 14.8573 13.4763C14.2322 12.8512 13.3844 12.5 12.5003 12.5H7.50033C6.61627 12.5 5.76842 12.8512 5.1433 13.4763C4.51818 14.1014 4.16699 14.9493 4.16699 15.8333V17.5" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10.0003 9.16667C11.8413 9.16667 13.3337 7.67428 13.3337 5.83333C13.3337 3.99238 11.8413 2.5 10.0003 2.5C8.15938 2.5 6.66699 3.99238 6.66699 5.83333C6.66699 7.67428 8.15938 9.16667 10.0003 9.16667Z" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="dates-nights">
+              <p> {{ guests }} {{ 'Guest(s)'|t }} · {{ rooms }} {{ 'Room(s)'|t }} </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+ 
+      <div class="summary-item">
+        <div class="summary-title">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1.66699 16.6667V10C1.66699 9.55801 1.84259 9.13409 2.15515 8.82153C2.46771 8.50897 2.89163 8.33337 3.33366 8.33337H16.667C17.109 8.33337 17.5329 8.50897 17.8455 8.82153C18.1581 9.13409 18.3337 9.55801 18.3337 10V16.6667" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3.33301 8.33337V5.00004C3.33301 4.55801 3.5086 4.13409 3.82116 3.82153C4.13372 3.50897 4.55765 3.33337 4.99967 3.33337H14.9997C15.4417 3.33337 15.8656 3.50897 16.1782 3.82153C16.4907 4.13409 16.6663 4.55801 16.6663 5.00004V8.33337" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 3.33337V8.33337" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M1.66699 15H18.3337" stroke="#CC0070" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>  
+          <p>{{ 'Hotel Stay & Add-ons'|t }}</p>
+        </div>
+        <div class="summary-desc">
+          <div>
+            <p >{{ room_name }}</p>
+            <p class="muted">{{ room_name }}</p>
+          </div>
+          <div class="price icon-dirham-symbol">
+            {{ subtotal|number_format(2) }}
+          </div>
+        </div>
+      </div>
+
+      <div class="park-access-box">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M1.99902 8.99626C2.79434 8.99626 3.55709 9.3122 4.11946 9.87457C4.68183 10.4369 4.99777 11.1997 4.99777 11.995C4.99777 12.7903 4.68183 13.5531 4.11946 14.1154C3.55709 14.6778 2.79434 14.9938 1.99902 14.9938V16.9929C1.99902 17.5231 2.20965 18.0316 2.58457 18.4065C2.95948 18.7815 3.46798 18.9921 3.99819 18.9921H19.9915C20.5217 18.9921 21.0302 18.7815 21.4051 18.4065C21.7801 18.0316 21.9907 17.5231 21.9907 16.9929V14.9938C21.1954 14.9938 20.4326 14.6778 19.8703 14.1154C19.3079 13.5531 18.9919 12.7903 18.9919 11.995C18.9919 11.1997 19.3079 10.4369 19.8703 9.87457C20.4326 9.3122 21.1954 8.99626 21.9907 8.99626V6.99709C21.9907 6.46688 21.7801 5.95838 21.4051 5.58347C21.0302 5.20855 20.5217 4.99792 19.9915 4.99792H3.99819C3.46798 4.99792 2.95948 5.20855 2.58457 5.58347C2.20965 5.95838 1.99902 6.46688 1.99902 6.99709V8.99626Z" stroke="#16A34A" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.9941 4.99792V6.99792" stroke="#16A34A" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.9941 16.9929V18.9929" stroke="#16A34A" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.9941 10.9954V12.9954" stroke="#16A34A" stroke-width="1.99917" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div>
+        <strong>{{ 'Park Access Included!'|t }}</strong>
+        <p>
+          {{ 'Your stay includes a complimentary Pick a Park Ticket for each guest.'|t }}
+        </p>
+        </div>
+      </div>
+
+      <label class="terms">
+        <input type="checkbox">
+        <p>
+        {{ 'By proceeding, you agree to our'|t }}
+        <a href="#">{{ 'Terms of Service'|t }}</a> {{ 'and'|t }}
+        <a href="#">{{ 'Privacy Policy'|t }}</a>.
+        </p>
+      </label>
+
+    </div>
+
+    {# RIGHT COLUMN #}
+    <div class="summary-right">
+
+      <div class="summary-card promo-card">
+        <h4>{{ 'Promocode'|t }}</h4>
+        <div class="promo-row">
+          <input type="text" placeholder="{{ 'Gift or promo code'|t }}">
+          <button class="btn-apply">{{ 'Apply'|t }}</button>
+        </div>
+      </div>
+
+      <div class="summary-card totals-card">
+        <h4>{{ 'Totals'|t }}</h4>
+
+        <div class="total-row">
+          <span>{{ 'Hotel Subtotal'|t }}</span>
+          <span class="icon-dirham-symbol">{{ subtotal|number_format(2) }}</span>
+        </div>
+
+        <div class="total-row">
+          <span>{{ 'Hotel Add-ons'|t }}</span>
+          <span class="icon-dirham-symbol">0.00</span>
+        </div>
+
+        <div class="divider"></div>
+
+         <div class="total-row">
+          <span>{{ 'Total Before Tax'|t }}</span>
+          <span class="icon-dirham-symbol">{{ total_before_tax|number_format(2) }}</span>
+        </div>
+
+        <div class="total-row">
+          <span>{{ 'VAT (5%)'|t }}</span>
+          <span class="icon-dirham-symbol">{{ vat|number_format(2) }}</span>
+        </div>
+
+        <div class="total-row grand">
+          <span>{{ 'Grand Total'|t }}</span>
+          <span class="icon-dirham-symbol">{{ grand_total|number_format(2) }}</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% include '@dpr_hotel_booking/booking-progress.html.twig' with {
+  current_step: 'summary',
+  grand_total: grand_total
+} %}
+

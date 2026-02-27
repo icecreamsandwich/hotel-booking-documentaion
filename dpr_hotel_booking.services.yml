@@ -1,0 +1,25 @@
+services:
+  dpr_hotel_booking.http:
+    class: Drupal\dpr_hotel_booking\Services\HttpClientService
+    arguments: ['@http_client', '@config.factory']
+
+  dpr_hotel_booking.auth:
+    class: Drupal\dpr_hotel_booking\Services\SynxisAuthService
+    arguments: ['@dpr_hotel_booking.http', '@cache.default', '@config.factory']
+
+  dpr_hotel_booking.api:
+    class: Drupal\dpr_hotel_booking\Services\SynxisApiService
+    arguments: ['@dpr_hotel_booking.http', '@dpr_hotel_booking.auth', '@config.factory']
+
+  dpr_hotel_booking.importer:
+    class: Drupal\dpr_hotel_booking\Services\RoomImporterService
+    arguments: ['@entity_type.manager', '@dpr_hotel_booking.api']
+
+  dpr_hotel_booking.room_availability:
+    class: Drupal\dpr_hotel_booking\Services\RoomAvailabilityService
+    arguments: ['@http_client', '@config.factory']
+
+  dpr_hotel_booking.room_reservation:
+    class: Drupal\dpr_hotel_booking\Services\SynxisReservationService
+    arguments: ['@http_client', '@config.factory']
+

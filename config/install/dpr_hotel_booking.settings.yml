@@ -1,0 +1,16 @@
+base_url: 'https://services-i1.synxis.com/v1'
+auth_endpoint: '/auth/token'
+auth_basic_header: ''
+grant_type: 'CLIENT_CREDENTIALS'
+user_ip_address: '127.0.0.1'
+user_type: 'Hotel'
+business_context: 'WBSVC'
+
+chain_id: ''
+hotel_id: ''
+view: 'full'
+generated_token: ''
+accept_language: 'en-US'
+
+timeout: 30
+verify_ssl: true

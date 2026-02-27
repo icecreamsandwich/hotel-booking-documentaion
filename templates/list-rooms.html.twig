@@ -1,0 +1,125 @@
+
+
+{% if room_rates is empty %}
+
+<div class="no-rooms-available">
+  <h2>{{ 'No Rooms Available'|t }}</h2>
+  <p>
+    {{ 'Unfortunately, there are no rooms available for the selected dates.'|t }}
+    {{ 'Please try different dates or contact our support team for assistance.'|t }}
+  </p>
+</div>
+
+{% else %}
+<section class="room-listing-wrapper">
+<h1 class="title">{{ 'Select Your Room at'|t }} {{ hotel_name ?? '' }}</h1>
+<p class="page-subtitle">
+  {{ 'Choose from our available rooms to create your perfect stay.'|t }}
+</p>
+
+{# Complimentary banner #}
+<div class="complimentary-banner">
+  <span class="banner-text">
+    {{ 'Complimentary park access is included with every Stay &amp; Play booking.'|t }}
+  </span>
+  <span class="banner-badge">{{ 'Included'|t }}</span>
+</div>
+
+<div class="room-listing-grid room-slider">
+  {% for room_code, item in room_rates %}
+  <div class="room-card" data-room-code="{{ room_code }}">
+
+    {# Image #}
+    <div class="room-image">
+      {% if item.room.image %}
+      <img src="{{ file_url(item.room.image.fileuri) }}" alt="{{ item.room.title }}">
+      {% endif %}
+    </div>
+
+    {# Details #}
+    <div class="room-content">
+      <h3 class="room-title">{{ item.room.title }}</h3>
+
+      <div class="room-description">
+        {{ item.room.description|raw }}
+      </div>
+
+      {% if item.room.features is not empty %}
+        <ul class="room-features">
+          {% for feature in item.room.features %}
+          <li class="room-feature">
+            {% if feature.icon %}
+            <img class="feature-icon" src="{{ feature.icon }}" alt="{{ feature.label }}">
+            {% endif %}
+            {{ feature.label }}
+          </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+
+    {# Price summary (lowest price) #}
+    {% set lowest = item.rates|sort((a, b) => a.amount <=> b.amount)|first %}
+
+      <div class="room-price-summary">
+        {{ 'Starting from'|t }}
+        <p class="price">
+        <span class="icon-dirham-symbol">
+          {{ lowest.amount|number_format(2) }}
+        </span>/ {{ 'night'|t }}
+        <p>
+        <!-- <span class="inventory">{{ lowest.inventory }} {{ 'rooms left'|t }}</span> -->
+      </div>
+
+      <button class="toggle-rates-btn">
+        {{ 'Hide'|t }}
+      </button>
+
+
+      {# Sliding rates section #}
+      <div class="room-rates-panel">
+      <strong>{{ 'Select your package for:'|t }}    {{ item.room.title }}</strong> <br/>
+        {% for rate in item.rates %}
+        <div class="rate-row" data-room-id="{{ item.room.id }}" data-room-name="{{ item.room.title }}"
+          data-rate-code="{{ rate.rate_code }}" data-room-code="{{ room_code }}" data-price="{{ rate.amount }}">
+          <div class="rate-info">
+            <!-- <span>Room Code: <strong> {{ rate.rate_code }}</strong></span>  -->
+            <small> {% if loop.index == 1 %}
+              {{ 'Breakfast Included'|t }}
+              {% else %}
+              {{ 'Room Only'|t }}
+              {% endif %}
+            </small> 
+            <!-- <small>{{ rate.meal_plan }}</small> -->
+          </div>
+
+<div class="price-and-qty">
+          <div class="rate-price">
+            <span class="icon-dirham-symbol"></span> {{ rate.amount|number_format(2) }} <span class="night-text">/ {{ 'night'|t }}</span>
+          </div>
+
+          <div class="rate-qty">
+            <button class="qty-minus" data-room-id="{{item.room.id}}">−</button>
+            <span class="qty">0</span>
+            <button class="qty-plus" data-room-id="{{item.room.id}}">+</button>
+          </div>
+</div>
+        </div>
+        {% endfor %}
+
+        <!-- <button class="hide-rates-btn">Hide</button> -->
+        <a data-room-id="{{ item.room.id }}" id="tandc" class="tandc"> {{ 'Terms & conditions'|t }}</a>
+      </div>
+  </div>
+  {% endfor %}
+
+</div>
+</section>
+
+{% include '@dpr_hotel_booking/booking-progress.html.twig' with {
+guests: guests,
+rooms: rooms,
+nights: nights
+} %}
+
+{% endif %}

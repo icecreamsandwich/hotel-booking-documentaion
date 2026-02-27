@@ -1,0 +1,59 @@
+<section class="hotel-listing-wrapper">
+
+  <h1 class="title">{{ 'Available Hotels'|t }}</h1>
+  <p class="page-subtitle">
+    {{'Showing hotels based on your guest selection.
+    Please select a hotel to see room availability.'|t}}
+  </p>
+
+  <div class="hotel-grid hotel-slider">
+    {% for hotel in hotels %}
+      <article class="hotel-card">
+
+        {% if hotel.image %}
+          <img
+            src="{{ hotel.image }}"
+            alt="{{ hotel.title }}"
+            class="hotel-image"
+          />
+        {% endif %}
+
+        <div class="hotel-card-body">
+          <h3 class="hotel-title">{{ hotel.title }}</h3>
+          <p class="hotel-description">{{ hotel.description|raw }}</p>
+        </div>
+          <div class="hotel-card-footer">  
+            <div class="hotel-card-amount">
+              <p>{{ 'Rooms from'|t }}</p>
+              <h5><span class="icon-dirham-symbol"></span>{{ hotel.lowest_price }} <span>/ {{ 'night'|t }}</span></h5>
+            </div>
+            <a
+              href="{{ path('dpr_hotel_booking.list_rooms', {'hotelId': hotel.id}) }}"
+              class="btn-select-hotel"
+            >
+              <p>{{ 'Select Hotel'|t }}</p>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <g clip-path="url(#clip0_1514_16492)">
+                  <path d="M4.16699 10H15.8337" stroke="white" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M10 4.16675L15.8333 10.0001L10 15.8334" stroke="white" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                  <defs>
+                  <clipPath id="clip0_1514_16492">
+                  <rect width="20" height="20" fill="white"/>
+                  </clipPath>
+                  </defs>
+              </svg>
+            </a>
+          </div>
+      </article>
+    {% endfor %}
+  </div>
+
+</section>
+
+{% include '@dpr_hotel_booking/booking-progress.html.twig' with {
+  guests: guests,
+  rooms: rooms,
+  nights: nights
+} %}
+ 

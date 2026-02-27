@@ -1,0 +1,60 @@
+hotel_search:
+  version: 2.9.7
+  css:
+    theme:
+      https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css: { type: external }
+      css/hotel-search.css: {}
+      css/slick.min.css: {}
+  js:
+    https://cdn.jsdelivr.net/npm/flatpickr: { type: external }
+    js/hotel-search.js: {}
+    js/guest-selector.js: {}
+    js/booking-modify-popup.js: {}
+    js/room-rates.js: {}
+    js/booking-progress.js: {}
+    js/slick.min.js: {}
+    js/hotel-slider.js: {}
+    js/hb-guest-checkout.js: {}
+    js/access-guard.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    - core/jquery
+
+booking_payment:
+  version: 4.8.0
+  js:
+    js/booking-payment.js: {}
+    js/access-guard.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    - core/jquery
+
+ngenius_sdk:
+  remote: https://paypage.sandbox.ngenius-payments.com
+  version: 1.x
+  license:
+    name: Proprietary
+    url: https://www.network.ae/en/terms-and-conditions
+    gpl-compatible: false
+  js:
+    https://paypage.sandbox.ngenius-payments.com/hosted-sessions/sdk.js:
+      type: external
+      minified: true
+  dependencies:
+    - core/drupal
+    - core/jquery
+    - core/drupalSettings
+
+booking_confirmation:
+  version: 1.4.0
+  js:
+    https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js: { type: external, minified: true }
+    https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js: { type: external, minified: true }
+    js/booking-confirmation-pdf.js: {}
+    js/access-guard.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    - core/jquery

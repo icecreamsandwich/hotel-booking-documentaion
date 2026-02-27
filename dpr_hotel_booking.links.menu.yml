@@ -1,0 +1,30 @@
+# Main menu item under Web services
+dpr_hotel_booking.admin:
+  title: 'Hotel Booking (SynXis)'
+  description: 'SynXis hotel booking integration'
+  route_name: dpr_hotel_booking.admin
+  parent: system.admin_config_services
+  weight: 10
+
+# Submenu: General configuration
+dpr_hotel_booking.settings_menu:
+  title: 'General configuration'
+  description: 'Configure SynXis authentication and API settings'
+  route_name: dpr_hotel_booking.settings
+  parent: dpr_hotel_booking.admin
+  weight: 0
+
+# Submenu: Import hotel rooms
+dpr_hotel_booking.import_menu:
+  title: 'Import hotel rooms'
+  description: 'Manually import hotel room data from SynXis'
+  route_name: dpr_hotel_booking.import
+  parent: dpr_hotel_booking.admin
+  weight: 10
+
+dpr_hotel_booking.sync_prices:
+  title: 'Sync Prices'
+  description: 'Sync room prices from SynXis'
+  route_name: dpr_hotel_booking.sync_prices
+  parent: dpr_hotel_booking.admin
+  weight: 30

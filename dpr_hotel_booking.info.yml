@@ -1,0 +1,12 @@
+name: 'DPR Hotel Booking'
+type: module
+description: 'Integrates SynXis hotel booking API and syncs hotel room data into Drupal.'
+package: 'Custom'
+core_version_requirement: ^9 || ^10
+
+dependencies: 
+  - drupal:taxonomy
+  - drupal:media
+  - drupal:paragraphs
+
+configure: dpr_hotel_booking.settings

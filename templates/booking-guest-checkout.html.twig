@@ -1,0 +1,182 @@
+
+{{ attach_library('dpr_vgs/dpr_vgs') }}
+
+<h1 class="visually-hidden">{{ 'Dubai Parks and Resorts Tickets'|t }}</h1>
+
+<section class="modal fade" id="ticketInfo" tabindex="-1" aria-modal="true">
+	<div class="modal-dialog modal-dialog-centered">
+		<div class="modal-content">
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i class="icon-close"></i></button>
+			<div class="modal-body">
+				<h3 class="modal-title ticketInfoTitle">{{ 'T&C Title'|t }}</h3>
+				<div class="ticket-info-content ticketInfoBody">{{ 'T&C Description'|t }}</div>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- 
+{{ drupal_block('dpr_bannerbookingpageblock') }}
+
+<section class="main-widget">
+	{{ drupal_block('dpr_bookingsearchblock') }}
+	<div class="booking-menu-booking-page">{{ drupal_block('dpr_bookingmenublock') }}</div>
+	<div class="main-widget-bottom">
+		{{ drupal_block('dpr_bookingpurchaseoption') }}
+		{{ drupal_block('dpr_bookingblock') }}
+		{{ drupal_block('dpr_bookingselectedoption') }}
+		
+	</div>
+</section> -->
+<section class="guest-checkout-section">
+    <div class="coh-container coh-container-boxed">
+        <h2 class="title">{{ 'Your Details'|t }}</h2>
+        <h2 class="sub-title">{{ 'Almost there! Just a few more details to complete your booking.'|t }}</h2>
+        <div class="inner-view">
+            <div class="amazing-login">
+                <div class="top-content">
+                    <h3>
+                        {{ 'Create Your'|t }}
+                        <span class="amz-title">
+                            <img src="/{{ active_theme_path() }}/images/resources/amazing-logo.svg" alt="Amazing Logo">
+                        </span>
+                        <span class="account-span">{{ 'Account'|t }}</span>
+                    </h3>
+                    <h5>{{ 'Why sign up?'|t }}</h5>
+                    <div class="amazing-sign-feat">
+                        <div class="amz-feat-list">
+                            <img src="/{{ active_theme_path() }}/images/resources/partners/tick.svg" alt="Tick">
+                            <h4>{{ 'One account, endless perks'|t }}</h4>
+                            <p>{{ 'Skip repeated sign-ups and access all features instantly.'|t }}</p>
+                        </div>
+                        <div class="amz-feat-list">
+                            <img src="/{{ active_theme_path() }}/images/resources/partners/tick.svg" alt="Tick">
+                            <h4>{{ 'Your bookings, always with you'|t }}</h4>
+                            <p>{{ 'View your history and manage reservations securely.'|t }}</p>
+                        </div>
+                        <div class="amz-feat-list">
+                            <img src="/{{ active_theme_path() }}/images/resources/partners/tick.svg" alt="Tick">
+                            <h4>{{ 'Exclusive deals &amp; rewards'|t }}</h4>
+                            <p>{{ 'Get offers only available to account holders.'|t }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="logo-grid">
+                    <div class="grid-container row1">
+                        <div class="grid-item">
+                            <img src="/{{ active_theme_path() }}/images/resources/partners/real-madrid.svg" alt="Real Madrid">
+                        </div>
+                        <div class="grid-item">
+                            <img src="/{{ active_theme_path() }}/images/resources/partners/motiongate.png" alt="Motiongate">
+                        </div>
+                        <div class="grid-item">
+                            <img src="/{{ active_theme_path() }}/images/resources/partners/legoland.svg" alt="Legoland">
+                        </div>
+                        <div class="grid-item">
+                            <img src="/{{ active_theme_path() }}/images/resources/partners/legoland-water.svg" alt="Legoland Water">
+                        </div>
+                    </div>
+                    <div class="grid-container row2">
+                        <div class="grid-item">
+                            <img src="/{{ active_theme_path() }}/images/resources/partners/riverland.svg" alt="Riverland">
+                        </div>
+                        <div class="grid-item">
+                            <img src="/{{ active_theme_path() }}/images/resources/partners/glambing.svg" alt="Glambing">
+                        </div>
+                        <div class="grid-item">
+                            <img src="/{{ active_theme_path() }}/images/resources/partners/roxy-logo.svg" alt="Roxy">
+                        </div>
+                        <div class="grid-item">
+                            <img src="/{{ active_theme_path() }}/images/resources/partners/ain-logo.svg" alt="Ain">
+                        </div>
+                        <div class="grid-item">
+                            <img src="/{{ active_theme_path() }}/images/resources/partners/wadi-logo.svg" alt="Wadi">
+                        </div>
+                    </div>
+                    <div class="grid-container row3">
+                        <div class="grid-item">
+                            <img src="/{{ active_theme_path() }}/images/resources/partners/burj-logo.svg" alt="Burj">
+                        </div>
+                        <div class="grid-item">
+                            <img src="/{{ active_theme_path() }}/images/resources/partners/theview-logo.svg" alt="The View">
+                        </div>
+                        <div class="grid-item">
+                            <img src="/{{ active_theme_path() }}/images/resources/partners/tgp-logo.svg" alt="TGP">
+                        </div>
+                        <div class="grid-item">
+                            <img src="/{{ active_theme_path() }}/images/resources/partners/gv-logo.svg" alt="GV">
+                        </div>
+                    </div>
+                    <a href="/{{ language }}/signup-redirect?login-destination=/{{ language }}/guest-details" class="btn-theme btn-secondary">
+                        {{ 'Join Amazing Account'|t }}
+                    </a>
+                    <a href="/{{ language }}/login-redirect?login-destination=/{{ language }}/guest-details" class="btn-theme border-btn-login">
+                        {{ 'Login'|t }}
+                    </a>
+                </div>
+            </div>
+            <div class="personal-details">
+                <h3>{{ 'Continue as a Guest'|t }}</h3>
+                <p>{{ "No problem! But remember, signing up is the key to unlocking extra perks and exclusive deals. Don't miss out!"|t }}</p>
+                <div class="personal-details-content">
+                    <h5>{{ "Personal Details"|t }}</h5>
+                    <form class="personal-details-form">
+                        <div class="form-item">
+                            <label for="name" class="form-label">{{ 'First Name'|t }}</label>
+                            <input type="text" class="form-control" id="firstName" aria-describedby="emailHelp" placeholder="{{ 'Name'|t }}">
+                        </div>
+                        <div class="form-item">
+                            <label for="name" class="form-label">{{ 'Last Name'|t }}</label>
+                            <input type="text" class="form-control" id="lastName" placeholder="{{ 'Surname'|t }}">
+                        </div>
+                        <div class="form-item">
+                            <label for="checkoutEmail" class="form-label">{{ 'Email'|t }}</label>
+                            <input type="email" class="form-control" id="checkoutEmail" placeholder="example@example.com">
+                        </div>
+                        <div class="form-item phone-field-wrapper">
+                            <div class="country-code">
+                                <label for="country_code" class="form-label">{{ 'Country Code'|t }}</label>
+                                <select class="theme-dropdown" name="country_code" id="country_code" required>
+                                    {% if country_phone_code is not empty %}
+                                        {% for key, cpc in country_phone_code %}
+                                            <option value="{{ key }}">{{ cpc }}</option>
+                                        {% endfor %}
+                                    {% endif %}
+                                </select>
+                            </div>
+                            <div class="phone-number">
+                                <label for="checkoutPhone" class="form-label">{{ 'Phone Number'|t }}</label>
+                                <input type="tel" class="form-control checkout-phonenumber" id="checkoutPhone" name="phonenumber" placeholder="{{ 'Phone Number'|t }}" autocomplete="off" required data-msg-pattern="{{ 'Please enter a valid phone number.'|t }}">
+                            </div>
+                        </div>
+                        <div class="form-item">
+                           
+                            <label for="country_of_residence">{{ 'Country of Residence'|t }} <span class="req">*</span></label>
+                            <select class="theme-dropdown annulapass-required" name="country" id="country_of_residence">
+                                <option value="">{{ 'Select Country'|t }}</option>
+                                {% if countries is not empty %}
+                                    {% for key, citem in countries %}
+                                        <option value="{{ key }}">{{ citem }}</option>
+                                    {% endfor %}
+                                {% endif %}
+                            </select>
+                        </div>
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="receive-updates">
+                            <label class="form-check-label" for="receive-updates" id="receive-updates-label">
+                                {{ 'I would like to receive personalized offers, events, and promotions from DH Entertainment attractions. All the exciting venues included in DH Entertainment attractions can be viewed here online <a target="_blank" href="@terms">DHE Data controllers</a>. You can withdraw your consent at any time by following the unsubscribe instructions in any marketing communications received. Further detail, including how we tailor our marketing communications, can be found in DH Entertainment <a target="_blank" href="@privacy">Privacy notice</a>.'|t({'@terms': 'https://privacy.dubaiholding.com/en/data-controllers-list/dubai-holding-entertainment-llc', '@privacy': 'https://privacy.dubaiholding.com/en/privacy-notice/customers---dubai-holding-entertainment-llc'}) }}
+                            </label>
+                        </div>
+                        <div class="form-item form-button">
+                            <button type="button" class="border-btn btn-submit btn-theme-small continue-guest" id="continue-guest"> {{ 'continue as a guest'|t }} </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% include '@dpr_hotel_booking/booking-progress.html.twig' with {
+  current_step: 'summary',
+  grand_total: grand_total
+} %}
